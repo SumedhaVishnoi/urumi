@@ -1,0 +1,75 @@
+Name:             mysql-0
+Namespace:        store-f36fc8960b86
+Priority:         0
+Service Account:  default
+Node:             desktop-worker/172.18.0.3
+Start Time:       Thu, 12 Feb 2026 18:27:17 +0530
+Labels:           app=mysql
+                  apps.kubernetes.io/pod-index=0
+                  controller-revision-hash=mysql-7967d6d78
+                  statefulset.kubernetes.io/pod-name=mysql-0
+                  urumi.io/store-id=f36fc8960b86
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.3.3
+IPs:
+  IP:           10.244.3.3
+Controlled By:  StatefulSet/mysql
+Containers:
+  mysql:
+    Container ID:   
+    Image:          mysql:8.0
+    Image ID:       
+    Port:           3306/TCP (mysql)
+    Host Port:      0/TCP (mysql)
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   256Mi
+    Liveness:   exec [mysqladmin ping -h localhost] delay=30s timeout=5s period=10s #success=1 #failure=3
+    Readiness:  exec [mysqladmin ping -h localhost] delay=30s timeout=5s period=10s #success=1 #failure=12
+    Environment:
+      MYSQL_ROOT_PASSWORD:  <set to the key 'root-password' in secret 'mysql-secret'>  Optional: false
+      MYSQL_DATABASE:       <set to the key 'database' in secret 'mysql-secret'>       Optional: false
+      MYSQL_USER:           <set to the key 'username' in secret 'mysql-secret'>       Optional: false
+      MYSQL_PASSWORD:       <set to the key 'password' in secret 'mysql-secret'>       Optional: false
+    Mounts:
+      /var/lib/mysql from mysql-data (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-g79gg (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  mysql-data:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  kube-api-access-g79gg:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  4m16s                  default-scheduler  Successfully assigned store-f36fc8960b86/mysql-0 to desktop-worker
+  Normal   Pulling    2m26s (x4 over 4m15s)  kubelet            Pulling image "mysql:8.0"
+  Warning  Failed     2m18s (x4 over 4m6s)   kubelet            Failed to pull image "mysql:8.0": failed to pull and unpack image "docker.io/library/mysql:8.0": failed to read expected number of bytes: unexpected EOF
+  Warning  Failed     2m18s (x4 over 4m6s)   kubelet            Error: ErrImagePull
+  Warning  Failed     112s (x6 over 4m6s)    kubelet            Error: ImagePullBackOff
+  Normal   BackOff    97s (x7 over 4m6s)     kubelet            Back-off pulling image "mysql:8.0"

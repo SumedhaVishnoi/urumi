@@ -1,0 +1,75 @@
+Name:             wordpress-f8c6fbb7c-smvml
+Namespace:        store-bc5ece286b10
+Priority:         0
+Service Account:  default
+Node:             desktop-worker2/172.18.0.5
+Start Time:       Thu, 12 Feb 2026 18:40:19 +0530
+Labels:           app=wordpress
+                  pod-template-hash=f8c6fbb7c
+                  urumi.io/store-id=bc5ece286b10
+Annotations:      <none>
+Status:           Running
+IP:               10.244.1.6
+IPs:
+  IP:           10.244.1.6
+Controlled By:  ReplicaSet/wordpress-f8c6fbb7c
+Containers:
+  wordpress:
+    Container ID:   containerd://8a1eb13643465e2ecc46fc14824dc1d78892261463b56e2df95d447627da8e40
+    Image:          wordpress:6.4-php8.2-apache
+    Image ID:       docker.io/library/wordpress@sha256:8ae66efb09a2cc4f1ce44414c52b0ce4198c1f8ed338a6f51910bc09cd7d8bbb
+    Port:           80/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Thu, 12 Feb 2026 18:40:41 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   256Mi
+    Liveness:   http-get http://:80/wp-admin/install.php delay=180s timeout=10s period=20s #success=1 #failure=6
+    Readiness:  http-get http://:80/wp-admin/install.php delay=120s timeout=10s period=15s #success=1 #failure=12
+    Environment:
+      WORDPRESS_DB_HOST:       mysql
+      WORDPRESS_DB_NAME:       <set to the key 'database' in secret 'mysql-secret'>  Optional: false
+      WORDPRESS_DB_USER:       <set to the key 'username' in secret 'mysql-secret'>  Optional: false
+      WORDPRESS_DB_PASSWORD:   <set to the key 'password' in secret 'mysql-secret'>  Optional: false
+      WORDPRESS_CONFIG_EXTRA:  define('WP_HOME', 'http://bc5ece286b10.localhost');
+                               define('WP_SITEURL', 'http://bc5ece286b10.localhost');
+                               
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-2lsb7 (ro)
+      /var/www/html from wordpress-data (rw)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  wordpress-data:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  kube-api-access-2lsb7:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  15m   default-scheduler  Successfully assigned store-bc5ece286b10/wordpress-f8c6fbb7c-smvml to desktop-worker2
+  Normal  Pulling    15m   kubelet            Pulling image "wordpress:6.4-php8.2-apache"
+  Normal  Pulled     15m   kubelet            Successfully pulled image "wordpress:6.4-php8.2-apache" in 20.728s (20.728s including waiting). Image size: 257209435 bytes.
+  Normal  Created    15m   kubelet            Created container wordpress
+  Normal  Started    15m   kubelet            Started container wordpress

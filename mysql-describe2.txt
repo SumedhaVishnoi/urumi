@@ -1,0 +1,74 @@
+Name:             mysql-0
+Namespace:        store-bc5ece286b10
+Priority:         0
+Service Account:  default
+Node:             desktop-worker3/172.18.0.4
+Start Time:       Thu, 12 Feb 2026 18:40:19 +0530
+Labels:           app=mysql
+                  apps.kubernetes.io/pod-index=0
+                  controller-revision-hash=mysql-586dc4b7c7
+                  statefulset.kubernetes.io/pod-name=mysql-0
+                  urumi.io/store-id=bc5ece286b10
+Annotations:      <none>
+Status:           Running
+IP:               10.244.2.7
+IPs:
+  IP:           10.244.2.7
+Controlled By:  StatefulSet/mysql
+Containers:
+  mysql:
+    Container ID:   containerd://928d172805d261bc265294d8efd3c79b168ed92c7d41fac84546110e6cee1e1f
+    Image:          mysql:8.0
+    Image ID:       docker.io/library/mysql@sha256:99d774bf02a48a1bb1c599920d2571946d31e5940b854b02737d5e95c184358f
+    Port:           3306/TCP (mysql)
+    Host Port:      0/TCP (mysql)
+    State:          Running
+      Started:      Thu, 12 Feb 2026 18:40:42 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   256Mi
+    Liveness:   exec [mysqladmin ping -h localhost] delay=30s timeout=5s period=10s #success=1 #failure=3
+    Readiness:  exec [mysqladmin ping -h localhost] delay=30s timeout=5s period=10s #success=1 #failure=12
+    Environment:
+      MYSQL_ROOT_PASSWORD:  <set to the key 'root-password' in secret 'mysql-secret'>  Optional: false
+      MYSQL_DATABASE:       <set to the key 'database' in secret 'mysql-secret'>       Optional: false
+      MYSQL_USER:           <set to the key 'username' in secret 'mysql-secret'>       Optional: false
+      MYSQL_PASSWORD:       <set to the key 'password' in secret 'mysql-secret'>       Optional: false
+    Mounts:
+      /var/lib/mysql from mysql-data (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-6k69r (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  mysql-data:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  kube-api-access-6k69r:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  15m   default-scheduler  Successfully assigned store-bc5ece286b10/mysql-0 to desktop-worker3
+  Normal  Pulling    15m   kubelet            Pulling image "mysql:8.0"
+  Normal  Pulled     15m   kubelet            Successfully pulled image "mysql:8.0" in 21.562s (21.562s including waiting). Image size: 232308084 bytes.
+  Normal  Created    15m   kubelet            Created container mysql
+  Normal  Started    15m   kubelet            Started container mysql

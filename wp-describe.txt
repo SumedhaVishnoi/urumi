@@ -1,0 +1,76 @@
+Name:             wordpress-5d5986c69d-6rrjw
+Namespace:        store-f36fc8960b86
+Priority:         0
+Service Account:  default
+Node:             desktop-worker2/172.18.0.5
+Start Time:       Thu, 12 Feb 2026 18:27:17 +0530
+Labels:           app=wordpress
+                  pod-template-hash=5d5986c69d
+                  urumi.io/store-id=f36fc8960b86
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.1.5
+IPs:
+  IP:           10.244.1.5
+Controlled By:  ReplicaSet/wordpress-5d5986c69d
+Containers:
+  wordpress:
+    Container ID:   
+    Image:          wordpress:6.4-php8.2-apache
+    Image ID:       
+    Port:           80/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   256Mi
+    Liveness:   http-get http://:80/wp-admin/install.php delay=180s timeout=10s period=20s #success=1 #failure=6
+    Readiness:  http-get http://:80/wp-admin/install.php delay=120s timeout=10s period=15s #success=1 #failure=12
+    Environment:
+      WORDPRESS_DB_HOST:       mysql
+      WORDPRESS_DB_NAME:       <set to the key 'database' in secret 'mysql-secret'>  Optional: false
+      WORDPRESS_DB_USER:       <set to the key 'username' in secret 'mysql-secret'>  Optional: false
+      WORDPRESS_DB_PASSWORD:   <set to the key 'password' in secret 'mysql-secret'>  Optional: false
+      WORDPRESS_CONFIG_EXTRA:  define('WP_HOME', 'http://f36fc8960b86.localhost');
+                               define('WP_SITEURL', 'http://f36fc8960b86.localhost');
+                               
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-msx55 (ro)
+      /var/www/html from wordpress-data (rw)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  wordpress-data:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  kube-api-access-msx55:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  4m16s                  default-scheduler  Successfully assigned store-f36fc8960b86/wordpress-5d5986c69d-6rrjw to desktop-worker2
+  Normal   Pulling    2m25s (x4 over 4m15s)  kubelet            Pulling image "wordpress:6.4-php8.2-apache"
+  Warning  Failed     2m18s (x4 over 4m6s)   kubelet            Failed to pull image "wordpress:6.4-php8.2-apache": failed to pull and unpack image "docker.io/library/wordpress:6.4-php8.2-apache": failed to read expected number of bytes: unexpected EOF
+  Warning  Failed     2m18s (x4 over 4m6s)   kubelet            Error: ErrImagePull
+  Warning  Failed     2m3s (x6 over 4m6s)    kubelet            Error: ImagePullBackOff
+  Normal   BackOff    108s (x7 over 4m6s)    kubelet            Back-off pulling image "wordpress:6.4-php8.2-apache"

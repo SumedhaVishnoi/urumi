@@ -1,0 +1,16 @@
+LAST SEEN   TYPE      REASON              OBJECT                            MESSAGE
+4m44s       Normal    Scheduled           pod/wordpress-5d5986c69d-6rrjw    Successfully assigned store-f36fc8960b86/wordpress-5d5986c69d-6rrjw to desktop-worker2
+4m44s       Normal    ScalingReplicaSet   deployment/wordpress              Scaled up replica set wordpress-5d5986c69d to 1
+4m44s       Normal    Scheduled           pod/mysql-0                       Successfully assigned store-f36fc8960b86/mysql-0 to desktop-worker
+4m44s       Normal    SuccessfulCreate    replicaset/wordpress-5d5986c69d   Created pod: wordpress-5d5986c69d-6rrjw
+4m44s       Normal    SuccessfulCreate    statefulset/mysql                 create Pod mysql-0 in StatefulSet mysql successful
+2m54s       Normal    Pulling             pod/mysql-0                       Pulling image "mysql:8.0"
+2m53s       Normal    Pulling             pod/wordpress-5d5986c69d-6rrjw    Pulling image "wordpress:6.4-php8.2-apache"
+2m46s       Warning   Failed              pod/mysql-0                       Error: ErrImagePull
+2m46s       Warning   Failed              pod/wordpress-5d5986c69d-6rrjw    Failed to pull image "wordpress:6.4-php8.2-apache": failed to pull and unpack image "docker.io/library/wordpress:6.4-php8.2-apache": failed to read expected number of bytes: unexpected EOF
+2m46s       Warning   Failed              pod/wordpress-5d5986c69d-6rrjw    Error: ErrImagePull
+2m46s       Warning   Failed              pod/mysql-0                       Failed to pull image "mysql:8.0": failed to pull and unpack image "docker.io/library/mysql:8.0": failed to read expected number of bytes: unexpected EOF
+2m31s       Warning   Failed              pod/wordpress-5d5986c69d-6rrjw    Error: ImagePullBackOff
+2m20s       Warning   Failed              pod/mysql-0                       Error: ImagePullBackOff
+2m16s       Normal    BackOff             pod/wordpress-5d5986c69d-6rrjw    Back-off pulling image "wordpress:6.4-php8.2-apache"
+2m5s        Normal    BackOff             pod/mysql-0                       Back-off pulling image "mysql:8.0"
